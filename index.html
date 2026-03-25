@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chan Nurolli — Software Engineer</title>
+  <meta name="description" content="Software engineer specializing in AI-powered full-stack applications. Building intelligent products with Java, Python, React, and Claude AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #08090e;
+      --bg-card: #0f1117;
+      --bg-card-hover: #141622;
+      --border: rgba(255,255,255,0.06);
+      --border-hover: rgba(99,102,241,0.4);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #4b5563;
+      --indigo: #6366f1;
+      --indigo-light: #818cf8;
+      --purple: #a855f7;
+      --cyan: #06b6d4;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(99,102,241,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(99,102,241,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Nav ──────────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 16px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(8,9,14,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-logo span { color: var(--indigo); }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text-primary); }
+
+    /* ── Layout ───────────────────────────────────────────────── */
+    section {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ── Hero ─────────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 80px;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--indigo-light);
+      margin-bottom: 20px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 2px;
+      background: var(--indigo);
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--indigo-light) 0%, var(--purple) 50%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 520px;
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* ── Profile photo ────────────────────────────────────────── */
+    .hero-photo-wrap {
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .hero-photo-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--indigo), var(--purple), var(--cyan));
+      z-index: 0;
+    }
+
+    .hero-photo-wrap::after {
+      content: '';
+      position: absolute;
+      inset: -20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%);
+      z-index: -1;
+    }
+
+    .hero-photo {
+      position: relative;
+      z-index: 1;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 3px solid var(--bg);
+      display: block;
+    }
+
+    .hero-stats {
+      margin-top: 56px;
+      display: flex;
+      gap: 48px;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 2px;
+    }
+
+    /* ── Buttons ──────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--indigo);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--indigo-light);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(99,102,241,0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--indigo);
+      color: var(--indigo-light);
+      transform: translateY(-1px);
+    }
+
+    /* ── Section headers ──────────────────────────────────────── */
+    .section-wrap {
+      padding: 100px 0;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--indigo);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      max-width: 580px;
+      line-height: 1.7;
+    }
+
+    /* ── About ─────────────────────────────────────────────────── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      margin-top: 48px;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      line-height: 1.8;
+    }
+
+    .about-text p strong { color: var(--text-primary); }
+
+    .about-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .highlight-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .highlight-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .highlight-title { font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; }
+    .highlight-desc { font-size: 0.85rem; color: var(--text-secondary); }
+
+    /* ── Project card ──────────────────────────────────────────── */
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 48px;
+      margin-bottom: 40px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .project-card.travel::before { background: linear-gradient(90deg, var(--indigo), var(--cyan)); }
+    .project-card.reco::before   { background: linear-gradient(90deg, var(--purple), var(--rose)); }
+
+    .project-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 0 48px rgba(99,102,241,0.06);
+    }
+
+    .project-card:hover::before { opacity: 1; }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .project-number {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .project-name {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+    }
+
+    .project-tagline { color: var(--text-secondary); font-size: 0.95rem; }
+
+    .project-badges {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .status-badge.dev {
+      background: rgba(245,158,11,0.1);
+      color: var(--amber);
+      border: 1px solid rgba(245,158,11,0.2);
+    }
+
+    .demo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(99,102,241,0.1);
+      color: var(--indigo-light);
+      border: 1px solid rgba(99,102,241,0.25);
+      cursor: default;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: blink 2s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .project-description {
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 32px;
+      font-size: 0.975rem;
+    }
+
+    /* ── Screenshot placeholders ──────────────────────────────── */
+    .screenshots-section {
+      margin-bottom: 36px;
+    }
+
+    .screenshots-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .screenshots-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .screenshots-grid.web-layout {
+      grid-template-columns: 2fr 1fr 1fr;
+    }
+
+    .screenshots-grid.mobile-layout {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .screenshot-slot {
+      background: #050709;
+      border: 1.5px dashed rgba(255,255,255,0.1);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      position: relative;
+    }
+
+    .screenshot-slot:hover {
+      border-color: rgba(99,102,241,0.4);
+      background: #0a0b14;
+    }
+
+    .project-card.reco .screenshot-slot:hover {
+      border-color: rgba(168,85,247,0.4);
+    }
+
+    /* Tall slots for web screenshots */
+    .screenshot-slot.tall { aspect-ratio: 16/10; }
+
+    /* Taller for the featured slot */
+    .screenshot-slot.featured { aspect-ratio: 16/9; }
+
+    /* Portrait for mobile screenshots */
+    .screenshot-slot.portrait { aspect-ratio: 9/19.5; }
+
+    .screenshot-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 9px;
+      display: block;
+    }
+
+    .slot-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px;
+      text-align: center;
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+    }
+
+    .screenshot-slot { position: relative; }
+
+    .slot-icon {
+      font-size: 1.6rem;
+      opacity: 0.35;
+    }
+
+    .slot-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .slot-hint {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      opacity: 0.6;
+    }
+
+    /* ── Project body ─────────────────────────────────────────── */
+    .project-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 36px;
+    }
+
+    .feature-list-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .feature-list li::before {
+      content: '▸';
+      color: var(--indigo);
+      font-size: 0.75rem;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .project-card.reco .feature-list li::before { color: var(--purple); }
+
+    /* ── Architecture ─────────────────────────────────────────── */
+    .arch-diagram {
+      background: #050709;
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 12px;
+      padding: 24px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      overflow-x: auto;
+    }
+
+    .arch-layer { margin-bottom: 2px; }
+    .arch-label { color: var(--indigo-light); font-weight: 500; }
+    .project-card.reco .arch-label { color: #c084fc; }
+
+    /* ── Tech stack ───────────────────────────────────────────── */
+    .tech-stack {
+      margin-top: 32px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+
+    .tech-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .tech-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .tag {
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .tag-blue   { background: rgba(59,130,246,0.12);  color: #60a5fa; border: 1px solid rgba(59,130,246,0.2); }
+    .tag-indigo { background: rgba(99,102,241,0.12);  color: #a5b4fc; border: 1px solid rgba(99,102,241,0.2); }
+    .tag-purple { background: rgba(168,85,247,0.12);  color: #d8b4fe; border: 1px solid rgba(168,85,247,0.2); }
+    .tag-cyan   { background: rgba(6,182,212,0.12);   color: #67e8f9; border: 1px solid rgba(6,182,212,0.2); }
+    .tag-green  { background: rgba(34,197,94,0.12);   color: #86efac; border: 1px solid rgba(34,197,94,0.2); }
+    .tag-amber  { background: rgba(245,158,11,0.12);  color: #fcd34d; border: 1px solid rgba(245,158,11,0.2); }
+    .tag-rose   { background: rgba(244,63,94,0.12);   color: #fda4af; border: 1px solid rgba(244,63,94,0.2); }
+    .tag-slate  { background: rgba(100,116,139,0.12); color: #94a3b8; border: 1px solid rgba(100,116,139,0.2); }
+
+    /* ── Skills ───────────────────────────────────────────────── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      transition: all 0.2s;
+    }
+
+    .skill-card:hover {
+      border-color: rgba(99,102,241,0.3);
+      transform: translateY(-2px);
+    }
+
+    .skill-category {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--indigo);
+      margin-bottom: 16px;
+    }
+
+    .skill-items { display: flex; flex-direction: column; gap: 10px; }
+
+    .skill-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .skill-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--indigo);
+      flex-shrink: 0;
+    }
+
+    /* ── Contact ──────────────────────────────────────────────── */
+    #contact { padding-bottom: 100px; }
+
+    .contact-wrapper {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 64px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      margin-top: 48px;
+    }
+
+    .contact-glow {
+      position: absolute;
+      top: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 400px;
+      height: 200px;
+      background: radial-gradient(ellipse, rgba(99,102,241,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .contact-wrapper h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    .contact-wrapper p {
+      color: var(--text-secondary);
+      margin-bottom: 36px;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* ── Footer ───────────────────────────────────────────────── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      margin: 0 32px;
+    }
+
+    /* ── Project tabs ─────────────────────────────────────────── */
+    .project-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 0;
+    }
+
+    .tab-selector {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 28px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tab-selector::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--indigo), var(--cyan));
+      transform: scaleX(0);
+      transition: transform 0.25s;
+    }
+
+    #tab-reco::after {
+      background: linear-gradient(90deg, var(--purple), var(--rose));
+    }
+
+    .tab-selector:hover {
+      border-color: rgba(99,102,241,0.35);
+      background: var(--bg-card-hover);
+    }
+
+    #tab-reco:hover { border-color: rgba(168,85,247,0.35); }
+
+    .tab-selector.active {
+      border-color: rgba(99,102,241,0.5);
+      background: rgba(99,102,241,0.06);
+    }
+
+    #tab-reco.active {
+      border-color: rgba(168,85,247,0.5);
+      background: rgba(168,85,247,0.06);
+    }
+
+    .tab-selector.active::after { transform: scaleX(1); }
+
+    .tab-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: color 0.2s;
+    }
+
+    .tab-selector.active .tab-num { color: var(--indigo-light); }
+    #tab-reco.active .tab-num     { color: #c084fc; }
+
+    .tab-info { flex: 1; min-width: 0; }
+
+    .tab-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 3px;
+    }
+
+    .tab-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .tab-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-chip {
+      font-size: 0.7rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 4px;
+      padding: 2px 8px;
+    }
+
+    .tab-arrow {
+      font-size: 1rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: transform 0.2s, color 0.2s;
+    }
+
+    .tab-selector.active .tab-arrow,
+    .tab-selector:hover .tab-arrow {
+      transform: translateX(4px);
+      color: var(--text-secondary);
+    }
+
+    /* Panel fade animation */
+    .project-panel {
+      margin-top: 20px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Responsive ───────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-photo-wrap { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      section { padding: 0 20px; }
+      .project-card { padding: 28px 24px; }
+      .project-body { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 28px; flex-wrap: wrap; }
+      .contact-wrapper { padding: 36px 24px; }
+      .project-header { flex-direction: column; }
+      .screenshots-grid.web-layout { grid-template-columns: 1fr 1fr; }
+      .screenshots-grid.mobile-layout { grid-template-columns: repeat(2, 1fr); }
+      .project-tabs { grid-template-columns: 1fr; }
+      .tab-chips { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navigation ──────────────────────────────────────────── -->
+  <nav>
+    <a href="#hero" class="nav-logo">Chan<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── Hero ────────────────────────────────────────────────── -->
+  <section id="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-eyebrow">Full-Stack Software Engineer</div>
+        <h1>
+          Building intelligent<br />
+          <span class="gradient-text">products with AI</span>
+        </h1>
+        <p class="hero-sub">
+          I design and build end-to-end applications powered by large language models —
+          from backend APIs and cloud infrastructure to mobile apps and agentic AI systems.
+        </p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-outline">Get in Touch</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-number">2</div>
+            <div class="stat-label">Full-Stack Projects</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">4+</div>
+            <div class="stat-label">AI Integrations</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">10+</div>
+            <div class="stat-label">Technologies</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-photo-wrap">
+        <img src="profilepic.jpeg" alt="Chan Nurolli" class="hero-photo" />
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── About ───────────────────────────────────────────────── -->
+  <section id="about">
+    <div class="section-wrap">
+      <div class="section-label">About</div>
+      <h2 class="section-title">Turning ideas into<br />production-grade systems</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I'm a software engineer passionate about building <strong>AI-powered products</strong>
+            that solve real user problems. My work spans the full stack — from designing
+            RESTful APIs and cloud databases to crafting responsive frontends and mobile apps.
+          </p>
+          <p>
+            I have hands-on experience integrating <strong>Anthropic Claude</strong> and
+            <strong>OpenAI GPT</strong> into production workflows, implementing agentic loops
+            with tool-use, and designing systems that gracefully handle failures with
+            algorithmic fallbacks.
+          </p>
+          <p>
+            I care deeply about software architecture — separating concerns cleanly,
+            making components reusable, and writing systems that are easy to extend.
+            My projects reflect real production thinking: JWT auth, AWS infrastructure,
+            collaborative multi-user features, and robust API design.
+          </p>
+        </div>
+        <div class="about-highlights">
+          <div class="highlight-card">
+            <div class="highlight-icon">🤖</div>
+            <div>
+              <div class="highlight-title">AI-First Engineering</div>
+              <div class="highlight-desc">Claude &amp; GPT integrations, ReAct agentic loops, tool-use, multi-model pipelines</div>
+            </div>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-icon">☁️</div>
+            <div>
+              <div class="highlight-title">Cloud Infrastructure</div>
+              <div class="highlight-desc">AWS DynamoDB, S3, Supabase PostgreSQL, Railway deployments</div>
+            </div>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-icon">📱</div>
+            <div>
+              <div class="highlight-title">Cross-Platform</div>
+              <div class="highlight-desc">React Native / Expo mobile apps, Next.js web, Spring Boot APIs</div>
+            </div>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-icon">🔐</div>
+            <div>
+              <div class="highlight-title">Auth &amp; Security</div>
+              <div class="highlight-desc">JWT, Google OAuth 2.0, Supabase Row-Level Security</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── Projects ────────────────────────────────────────────── -->
+  <section id="projects">
+    <div class="section-wrap">
+      <div class="section-label">Projects</div>
+      <h2 class="section-title">What I've built</h2>
+      <p class="section-desc">
+        Two full-stack applications built end-to-end — from database schema to deployed UI —
+        with AI at the core of each experience.
+      </p>
+
+      <!-- ── Tab selectors (act as quick-glance cards) ─────────── -->
+      <div class="project-tabs" style="margin-top: 48px;">
+        <div class="tab-selector active" id="tab-itinera" onclick="switchTab('itinera')">
+          <div class="tab-num">01</div>
+          <div class="tab-info">
+            <div class="tab-name">Itinera</div>
+            <div class="tab-sub">AI Travel Itinerary Planner</div>
+            <div class="tab-chips">
+              <span class="tab-chip">Java · Spring Boot</span>
+              <span class="tab-chip">Next.js · React</span>
+              <span class="tab-chip">Claude AI · AWS</span>
+            </div>
+          </div>
+          <div class="tab-arrow">→</div>
+        </div>
+        <div class="tab-selector" id="tab-reco" onclick="switchTab('reco')">
+          <div class="tab-num">02</div>
+          <div class="tab-info">
+            <div class="tab-name">Recō</div>
+            <div class="tab-sub">AI Product Recommendation App</div>
+            <div class="tab-chips">
+              <span class="tab-chip">Python · FastAPI</span>
+              <span class="tab-chip">React Native · Expo</span>
+              <span class="tab-chip">Claude AI · Supabase</span>
+            </div>
+          </div>
+          <div class="tab-arrow">→</div>
+        </div>
+      </div>
+
+      <!-- ══ Panel: Itinera ════════════════════════════════════════ -->
+      <div class="project-panel" id="panel-itinera">
+        <div class="project-card travel">
+          <div class="project-header">
+            <div>
+              <div class="project-number">01 / Travel · Web Application</div>
+              <div class="project-name">Itinera</div>
+              <div class="project-tagline">AI-Powered Travel Itinerary Planner</div>
+            </div>
+            <div class="project-badges">
+              <span class="status-badge dev">
+                <span class="status-dot"></span>
+                In Development
+              </span>
+              <span class="demo-badge">🎥 Demo available on request</span>
+            </div>
+          </div>
+
+          <p class="project-description">
+            A full-stack travel planning platform that generates personalized, day-by-day trip itineraries
+            using large language models. Users input their destination, dates, pace, and preferences —
+            and get back a detailed plan enriched with real place data from Google Maps.
+            The platform supports collaborative trip editing, an in-trip AI chat assistant,
+            smart fitting of pre-booked events, and a social feed for sharing trips with the community.
+          </p>
+
+          <!-- Screenshots -->
+          <div class="screenshots-section">
+            <div class="screenshots-label">Product Screenshots</div>
+            <div class="screenshots-grid web-layout">
+
+              <div class="screenshot-slot featured">
+                <img src="itinera-3.png" alt="Itinerary view with map" onerror="this.parentElement.querySelector('.slot-placeholder').style.display='flex'; this.style.display='none';" onload="this.parentElement.querySelector('.slot-placeholder').style.display='none';" />
+                <div class="slot-placeholder"><div class="slot-icon">🗺️</div><div class="slot-label">Itinerary + Map View</div><div class="slot-hint">Save as itinera-3.png</div></div>
+              </div>
+
+              <div class="screenshot-slot tall">
+                <img src="itinera-4.png" alt="AI Chat Assistant" onerror="this.parentElement.querySelector('.slot-placeholder').style.display='flex'; this.style.display='none';" onload="this.parentElement.querySelector('.slot-placeholder').style.display='none';" />
+                <div class="slot-placeholder"><div class="slot-icon">🤖</div><div class="slot-label">AI Chat Assistant</div><div class="slot-hint">Save as itinera-4.png</div></div>
+              </div>
+
+              <div class="screenshot-slot tall">
+                <img src="itinera-1.png" alt="Trip Planning Form" onerror="this.parentElement.querySelector('.slot-placeholder').style.display='flex'; this.style.display='none';" onload="this.parentElement.querySelector('.slot-placeholder').style.display='none';" />
+                <div class="slot-placeholder"><div class="slot-icon">🏨</div><div class="slot-label">Hotel Selection</div><div class="slot-hint">Save as itinera-1.png</div></div>
+              </div>
+
+            </div>
+            <div class="screenshots-grid" style="grid-template-columns:1fr 1fr; margin-top:12px;">
+
+              <div class="screenshot-slot tall">
+                <img src="itinera-2.png" alt="Preferences & AI Building" onerror="this.parentElement.querySelector('.slot-placeholder').style.display='flex'; this.style.display='none';" onload="this.parentElement.querySelector('.slot-placeholder').style.display='none';" />
+                <div class="slot-placeholder"><div class="slot-icon">⚙️</div><div class="slot-label">Preferences + AI Build</div><div class="slot-hint">Save as itinera-2.png</div></div>
+              </div>
+
+              <div class="screenshot-slot tall">
+                <img src="itinera-5.png" alt="Building Itinerary Progress" onerror="this.parentElement.querySelector('.slot-placeholder').style.display='flex'; this.style.display='none';" onload="this.parentElement.querySelector('.slot-placeholder').style.display='none';" />
+                <div class="slot-placeholder"><div class="slot-icon">✨</div><div class="slot-label">AI Generation Steps</div><div class="slot-hint">Save as itinera-5.png</div></div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="project-body">
+            <div>
+              <div class="feature-list-title">Key Features</div>
+              <ul class="feature-list">
+                <li>AI itinerary generation using Claude (claude-sonnet-4) and GPT-4o-mini with structured output parsing</li>
+                <li>Google Places API enrichment — attractions cached in DynamoDB with coordinates, ratings, and categories</li>
+                <li>Geo-clustering fallback algorithm when AI generation fails</li>
+                <li>In-trip AI chat assistant (ReAct agentic loop) — search places, add stops, fit booked events</li>
+                <li>Interactive per-day Google Maps with numbered attraction markers</li>
+                <li>Role-based collaboration (owner / editor) with email invite system</li>
+                <li>Anonymous trip creation — no sign-up required, claim later</li>
+                <li>Social feed: public trips, comments, saved trips, testimonials</li>
+                <li>Budget tracker, packing checklist, freeform trip notes</li>
+                <li>Google OAuth + JWT authentication with auto-refresh</li>
+              </ul>
+            </div>
+            <div>
+              <div class="feature-list-title">System Architecture</div>
+              <div class="arch-diagram">
+<div class="arch-layer"><span class="arch-label">Frontend</span>  Next.js 16 · React 19</div>
+<div class="arch-layer">  ├─ Trip planner form</div>
+<div class="arch-layer">  ├─ Interactive maps (Google)</div>
+<div class="arch-layer">  ├─ AI agent chat panel</div>
+<div class="arch-layer">  └─ Social feed + profiles</div>
+<br>
+<div class="arch-layer"><span class="arch-label">Backend API</span> Spring Boot · Java 17</div>
+<div class="arch-layer">  ├─ 19 REST controllers</div>
+<div class="arch-layer">  ├─ AI itinerary service</div>
+<div class="arch-layer">  ├─ Google Places client</div>
+<div class="arch-layer">  └─ JWT + Google OAuth</div>
+<br>
+<div class="arch-layer"><span class="arch-label">Agent Module</span> Node.js · ES Modules</div>
+<div class="arch-layer">  ├─ Framework-agnostic loop</div>
+<div class="arch-layer">  └─ 5 tool definitions</div>
+<br>
+<div class="arch-layer"><span class="arch-label">Cloud</span>       AWS DynamoDB · S3</div>
+<div class="arch-layer">  └─ 9 tables · file storage</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tech-stack">
+            <div class="tech-label">Tech Stack</div>
+            <div class="tech-tags">
+              <span class="tag tag-blue">Java 17</span>
+              <span class="tag tag-blue">Spring Boot 4</span>
+              <span class="tag tag-cyan">Next.js 16</span>
+              <span class="tag tag-cyan">React 19</span>
+              <span class="tag tag-amber">Claude claude-sonnet-4</span>
+              <span class="tag tag-amber">OpenAI GPT-4o</span>
+              <span class="tag tag-green">AWS DynamoDB</span>
+              <span class="tag tag-green">AWS S3</span>
+              <span class="tag tag-purple">Google Maps API</span>
+              <span class="tag tag-purple">Google OAuth</span>
+              <span class="tag tag-indigo">JWT Auth</span>
+              <span class="tag tag-slate">Tailwind CSS v4</span>
+              <span class="tag tag-slate">Node.js Agent</span>
+              <span class="tag tag-rose">Maven</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ Panel: Recō ═══════════════════════════════════════════ -->
+      <div class="project-panel" id="panel-reco" style="display:none;">
+        <div class="project-card reco">
+          <div class="project-header">
+            <div>
+              <div class="project-number">02 / Health &amp; Wellness · Mobile App</div>
+              <div class="project-name">Recō</div>
+              <div class="project-tagline">AI-Powered Product Recommendation Mobile App</div>
+            </div>
+            <div class="project-badges">
+              <span class="status-badge dev">
+                <span class="status-dot"></span>
+                In Development
+              </span>
+              <span class="demo-badge" style="background:rgba(168,85,247,0.1);color:#d8b4fe;border-color:rgba(168,85,247,0.25);">
+                🎥 Demo available on request
+              </span>
+            </div>
+          </div>
+
+          <p class="project-description">
+            A mobile app that acts like a specialist advisor in your pocket. Users describe their
+            problem in plain language — Recō's two-phase AI engine asks one smart clarifying question,
+            runs real-time web searches for reviews and Reddit discussions, then returns three
+            expert-vetted product recommendations across premium, mid-range, and budget price tiers.
+            No brand affiliations, no ads — just honest, evidence-backed advice.
+          </p>
+
+          <!-- Screenshots -->
+          <div class="screenshots-section">
+            <div class="screenshots-label">Product Screenshots</div>
+            <div class="screenshots-grid" style="grid-template-columns: repeat(3, 1fr); gap: 12px;">
+
+              <div class="screenshot-slot portrait">
+                <img src="reco-1.png" alt="AI Chat - initial question" onerror="this.parentElement.querySelector('.slot-placeholder').style.display='flex'; this.style.display='none';" onload="this.parentElement.querySelector('.slot-placeholder').style.display='none';" />
+                <div class="slot-placeholder"><div class="slot-icon">💬</div><div class="slot-label">AI Clarifying Question</div><div class="slot-hint">Save as reco-1.png</div></div>
+              </div>
+
+              <div class="screenshot-slot portrait">
+                <img src="reco-2.png" alt="AI Chat - brewing results" onerror="this.parentElement.querySelector('.slot-placeholder').style.display='flex'; this.style.display='none';" onload="this.parentElement.querySelector('.slot-placeholder').style.display='none';" />
+                <div class="slot-placeholder"><div class="slot-icon">⏳</div><div class="slot-label">Brewing Results</div><div class="slot-hint">Save as reco-2.png</div></div>
+              </div>
+
+              <div class="screenshot-slot portrait">
+                <img src="reco-3.png" alt="Product results - top picks" onerror="this.parentElement.querySelector('.slot-placeholder').style.display='flex'; this.style.display='none';" onload="this.parentElement.querySelector('.slot-placeholder').style.display='none';" />
+                <div class="slot-placeholder"><div class="slot-icon">🛍️</div><div class="slot-label">Top Picks</div><div class="slot-hint">Save as reco-3.png</div></div>
+              </div>
+
+              <div class="screenshot-slot portrait">
+                <img src="reco-4.png" alt="Product results - all tiers" onerror="this.parentElement.querySelector('.slot-placeholder').style.display='flex'; this.style.display='none';" onload="this.parentElement.querySelector('.slot-placeholder').style.display='none';" />
+                <div class="slot-placeholder"><div class="slot-icon">💰</div><div class="slot-label">3 Price Tiers</div><div class="slot-hint">Save as reco-4.png</div></div>
+              </div>
+
+              <div class="screenshot-slot portrait">
+                <img src="reco-5.png" alt="Saved products" onerror="this.parentElement.querySelector('.slot-placeholder').style.display='flex'; this.style.display='none';" onload="this.parentElement.querySelector('.slot-placeholder').style.display='none';" />
+                <div class="slot-placeholder"><div class="slot-icon">❤️</div><div class="slot-label">Saved Products</div><div class="slot-hint">Save as reco-5.png</div></div>
+              </div>
+
+              <div class="screenshot-slot portrait">
+                <img src="reco-6.png" alt="Session history" onerror="this.parentElement.querySelector('.slot-placeholder').style.display='flex'; this.style.display='none';" onload="this.parentElement.querySelector('.slot-placeholder').style.display='none';" />
+                <div class="slot-placeholder"><div class="slot-icon">🕐</div><div class="slot-label">My History</div><div class="slot-hint">Save as reco-6.png</div></div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="project-body">
+            <div>
+              <div class="feature-list-title">Key Features</div>
+              <ul class="feature-list">
+                <li>Two-phase AI pipeline: Claude Opus for follow-up questions, Claude Sonnet for recommendation synthesis</li>
+                <li>Real-time DuckDuckGo web search (product reviews + Reddit) for fresh, unbiased results</li>
+                <li>7 product categories: Hair, Skin, Supplements, Gut Health, Body Care, Sleep &amp; Stress</li>
+                <li>3 price-tier recommendations (premium / mid-range / budget) with ingredients and user quotes</li>
+                <li>Supabase auth with Row-Level Security — each user sees only their own data</li>
+                <li>Session history for revisiting past recommendations</li>
+                <li>Favorites / wishlist with AsyncStorage offline persistence</li>
+                <li>Avatar upload via Supabase Storage</li>
+                <li>Push notifications via Expo</li>
+                <li>Affiliate click tracking (privacy-first, anonymized)</li>
+              </ul>
+            </div>
+            <div>
+              <div class="feature-list-title">System Architecture</div>
+              <div class="arch-diagram">
+<div class="arch-layer"><span class="arch-label">Mobile App</span>  React Native · Expo</div>
+<div class="arch-layer">  ├─ Category selector</div>
+<div class="arch-layer">  ├─ Chat interface</div>
+<div class="arch-layer">  ├─ Rich product cards</div>
+<div class="arch-layer">  └─ Zustand state mgmt</div>
+<br>
+<div class="arch-layer"><span class="arch-label">Backend API</span>  FastAPI · Python</div>
+<div class="arch-layer">  ├─ Phase 1: Claude Opus</div>
+<div class="arch-layer">  │   └─ Clarifying questions</div>
+<div class="arch-layer">  └─ Phase 2: DDG search</div>
+<div class="arch-layer">      + Claude Sonnet synth</div>
+<br>
+<div class="arch-layer"><span class="arch-label">Database</span>     Supabase (PostgreSQL)</div>
+<div class="arch-layer">  ├─ Sessions + messages</div>
+<div class="arch-layer">  ├─ User profiles</div>
+<div class="arch-layer">  └─ RLS security policies</div>
+<br>
+<div class="arch-layer"><span class="arch-label">Deploy</span>       Railway · Expo EAS</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tech-stack">
+            <div class="tech-label">Tech Stack</div>
+            <div class="tech-tags">
+              <span class="tag tag-blue">Python</span>
+              <span class="tag tag-blue">FastAPI</span>
+              <span class="tag tag-cyan">React Native 0.76</span>
+              <span class="tag tag-cyan">Expo 52</span>
+              <span class="tag tag-cyan">TypeScript</span>
+              <span class="tag tag-amber">Claude Opus 4.6</span>
+              <span class="tag tag-amber">Claude Sonnet 4.6</span>
+              <span class="tag tag-green">Supabase</span>
+              <span class="tag tag-green">PostgreSQL</span>
+              <span class="tag tag-purple">DuckDuckGo Search</span>
+              <span class="tag tag-indigo">Zustand</span>
+              <span class="tag tag-indigo">Expo Router</span>
+              <span class="tag tag-rose">Railway</span>
+              <span class="tag tag-slate">AsyncStorage</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── Skills ───────────────────────────────────────────────── -->
+  <section id="skills">
+    <div class="section-wrap">
+      <div class="section-label">Skills</div>
+      <h2 class="section-title">Technologies I work with</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-category">Languages</div>
+          <div class="skill-items">
+            <div class="skill-item"><span class="skill-dot"></span>Java 17</div>
+            <div class="skill-item"><span class="skill-dot"></span>Python 3</div>
+            <div class="skill-item"><span class="skill-dot"></span>TypeScript</div>
+            <div class="skill-item"><span class="skill-dot"></span>JavaScript (ES Modules)</div>
+            <div class="skill-item"><span class="skill-dot"></span>SQL</div>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-category">Frameworks &amp; Runtimes</div>
+          <div class="skill-items">
+            <div class="skill-item"><span class="skill-dot"></span>Spring Boot</div>
+            <div class="skill-item"><span class="skill-dot"></span>Next.js / React</div>
+            <div class="skill-item"><span class="skill-dot"></span>FastAPI / Uvicorn</div>
+            <div class="skill-item"><span class="skill-dot"></span>React Native / Expo</div>
+            <div class="skill-item"><span class="skill-dot"></span>Node.js</div>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-category">AI &amp; APIs</div>
+          <div class="skill-items">
+            <div class="skill-item"><span class="skill-dot"></span>Anthropic Claude (tool-use, agents)</div>
+            <div class="skill-item"><span class="skill-dot"></span>OpenAI GPT</div>
+            <div class="skill-item"><span class="skill-dot"></span>Google Maps / Places API</div>
+            <div class="skill-item"><span class="skill-dot"></span>Google OAuth 2.0</div>
+            <div class="skill-item"><span class="skill-dot"></span>REST API design</div>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-category">Databases &amp; Storage</div>
+          <div class="skill-items">
+            <div class="skill-item"><span class="skill-dot"></span>AWS DynamoDB</div>
+            <div class="skill-item"><span class="skill-dot"></span>AWS S3</div>
+            <div class="skill-item"><span class="skill-dot"></span>Supabase (PostgreSQL)</div>
+            <div class="skill-item"><span class="skill-dot"></span>Row-Level Security (RLS)</div>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-category">Auth &amp; Security</div>
+          <div class="skill-items">
+            <div class="skill-item"><span class="skill-dot"></span>JWT (JJWT)</div>
+            <div class="skill-item"><span class="skill-dot"></span>Google OAuth / Identity Services</div>
+            <div class="skill-item"><span class="skill-dot"></span>Supabase Auth</div>
+            <div class="skill-item"><span class="skill-dot"></span>Role-based access control</div>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-category">Infrastructure &amp; Tools</div>
+          <div class="skill-items">
+            <div class="skill-item"><span class="skill-dot"></span>AWS (DynamoDB, S3)</div>
+            <div class="skill-item"><span class="skill-dot"></span>Railway (Python deployment)</div>
+            <div class="skill-item"><span class="skill-dot"></span>Expo EAS (mobile builds)</div>
+            <div class="skill-item"><span class="skill-dot"></span>Maven / Git</div>
+            <div class="skill-item"><span class="skill-dot"></span>GitHub</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── Contact ──────────────────────────────────────────────── -->
+  <section id="contact">
+    <div class="section-wrap">
+      <div class="section-label">Contact</div>
+      <div class="contact-wrapper">
+        <div class="contact-glow"></div>
+        <h2>Let's build something together</h2>
+        <p>
+          Open to full-time roles, internships, and collaborations.<br />
+          I'm happy to walk you through either project with a live demo — just reach out.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:channurolli16@gmail.com" class="btn btn-primary">
+            ✉ channurolli16@gmail.com
+          </a>
+          <a href="https://github.com/channu709/" target="_blank" rel="noopener" class="btn btn-outline">
+            ⌥ GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/crolli" target="_blank" rel="noopener" class="btn btn-outline">
+            in LinkedIn
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ───────────────────────────────────────────────── -->
+  <footer>
+    <p>Chan Nurolli · 2025 · Built with HTML &amp; CSS</p>
+  </footer>
+
+  <!-- ── Hidden file inputs for screenshot upload ───────────────── -->
+  <input type="file" id="file-upload-input" accept="image/*" style="display:none;" />
+
+  <script>
+    function switchTab(project) {
+      // Update tab selectors
+      document.getElementById('tab-itinera').classList.toggle('active', project === 'itinera');
+      document.getElementById('tab-reco').classList.toggle('active',    project === 'reco');
+
+      // Show / hide panels
+      const itinera = document.getElementById('panel-itinera');
+      const reco    = document.getElementById('panel-reco');
+
+      if (project === 'itinera') {
+        reco.style.display    = 'none';
+        itinera.style.display = 'block';
+        // re-trigger animation
+        itinera.style.animation = 'none';
+        itinera.offsetHeight;
+        itinera.style.animation = '';
+      } else {
+        itinera.style.display = 'none';
+        reco.style.display    = 'block';
+        reco.style.animation  = 'none';
+        reco.offsetHeight;
+        reco.style.animation  = '';
+      }
+    }
+
+    let currentSlotId = null;
+    let currentImgId  = null;
+
+    function triggerUpload(slotId, imgId) {
+      currentSlotId = slotId;
+      currentImgId  = imgId;
+      document.getElementById('file-upload-input').click();
+    }
+
+    document.getElementById('file-upload-input').addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      if (!file || !currentSlotId) return;
+
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img         = document.getElementById(currentImgId);
+        const placeholder = document.querySelector('#' + currentSlotId + ' .slot-placeholder');
+
+        img.src           = ev.target.result;
+        img.alt           = 'Screenshot';
+        img.style.display = 'block';
+        if (placeholder) placeholder.style.display = 'none';
+      };
+      reader.readAsDataURL(file);
+      this.value = ''; // reset so same file can be re-selected
+    });
+  </script>
+
+</body>
+</html>
